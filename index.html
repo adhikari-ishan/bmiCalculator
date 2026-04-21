@@ -4,33 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BMI calculator</title>
+    <title>Premium BMI Calculator</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>Calculate your BMI</header>
-    <div class="main">
-        
-            <label for="">Enter your weight</label><br>
-            <input type="number" name="weight" id="weight" placeholder="Body weight in kg"><br><br>
-            <label for="">Enter your height</label><br>
-            <input type="number" name="height" id="height" placeholder="Body height in cm"><br><br>
-            <button type="submit" id="submitBtn">submit</button> <br><br>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+        <i data-lucide="moon" id="themeIcon"></i>
+    </button>
 
-       
-        <h3 id="result">Result:</h3>
-        <ul>
-            <li>Underweight means your BMI is less than 18.5</li>
-            <li>Normal weight means your BMI is between 18.5 and 24.9</li>
-            <li>Overweight means your BMI is between 25 and 29.9</li>
-            <li>Obese means your BMI is 30 or more</li>
-        </ul>
+    <div class="container">
+        <main class="card" id="bmiCard">
+            <h1>BMI Calculator</h1>
+            <p class="subtitle">Enter your details to track your health index</p>
 
-    
+            <div class="unit-toggle">
+                <button class="unit-btn active" id="metricBtn">Metric</button>
+                <button class="unit-btn" id="imperialBtn">Imperial</button>
+            </div>
+
+            <form id="bmiForm" novalidate>
+                <!-- Gender -->
+                <div class="gender-toggle">
+                    <div class="gender-option">
+                        <input type="radio" name="gender" id="male" value="male" checked>
+                        <label for="male" class="gender-label">
+                            <i data-lucide="user"></i>
+                            <span>Male</span>
+                        </label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" name="gender" id="female" value="female">
+                        <label for="female" class="gender-label">
+                            <i data-lucide="user-round"></i>
+                            <span>Female</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Weight -->
+                <div class="form-group">
+                    <label for="weight">Weight (<span id="weightUnit">kg</span>)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="weight" placeholder="0" min="20" max="300" required>
+                    </div>
+                    <input type="range" id="weightRange" min="20" max="300" value="70">
+                    <div class="error-message" id="weightError">Please enter a valid weight (20-300kg)</div>
+                </div>
+
+                <!-- Age -->
+                <div class="form-group">
+                    <label for="age">Age (Optional)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="age" placeholder="25" min="1" max="120">
+                    </div>
+                    <div class="error-message" id="ageError">Please enter a valid age (1-120)</div>
+                </div>
+
+                <!-- Height -->
+                <div class="form-group">
+                    <label for="height">Height (<span id="heightUnit">cm</span>)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="height" placeholder="0" min="50" max="250" required>
+                    </div>
+                    <input type="range" id="heightRange" min="50" max="250" value="170">
+                    <div class="error-message" id="heightError">Please enter a valid height (50-250cm)</div>
+                </div>
+
+                <button type="button" id="submitBtn" disabled>Calculate BMI</button>
+            </form>
+
+            <!-- Results -->
+            <section class="results-container" id="results">
+                <div class="bmi-display">
+                    <div class="bmi-value" id="bmiOutput">0.0</div>
+                    <div class="bmi-category" id="categoryOutput">Normal</div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-section underweight"></div>
+                    <div class="progress-section normal"></div>
+                    <div class="progress-section overweight"></div>
+                    <div class="progress-section obese"></div>
+                    <div class="indicator" id="bmiIndicator"></div>
+                </div>
+
+                <div class="tips-card" id="healthTips">
+                    Your BMI is in the normal range. Maintaining a healthy weight reduces the risk of chronic diseases.
+                </div>
+            </section>
+        </main>
     </div>
-    <footer>Made by Ishan Using JS in 2026</footer>
+
     <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
 </body>
 
 </html>
